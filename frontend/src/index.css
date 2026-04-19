@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        --background: 0 0 0;
+        --foreground: 0.98 0.02 85;
+        --card: 0.08 0 0;
+        --card-foreground: 0.98 0.02 85;
+        --popover: 0.08 0 0;
+        --popover-foreground: 0.98 0.02 85;
+        --primary: 0.80 0.20 85;
+        --primary-foreground: 0 0 0;
+        --secondary: 0.12 0 0;
+        --secondary-foreground: 0.98 0.02 85;
+        --muted: 0.18 0 0;
+        --muted-foreground: 0.65 0.05 85;
+        --accent: 0.80 0.20 85;
+        --accent-foreground: 0 0 0;
+        --destructive: 0.55 0.30 15;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.80 0.20 85 / 20%;
+        --input: 0.80 0.20 85 / 15%;
+        --ring: 0.80 0.20 85;
+        --chart-1: 0.80 0.20 85;
+        --chart-2: 0.60 0.28 145;
+        --chart-3: 0.70 0.22 120;
+        --chart-4: 0.75 0.18 100;
+        --chart-5: 0.85 0.24 70;
+        --sidebar: 0.08 0 0;
+        --sidebar-foreground: 0.98 0.02 85;
+        --sidebar-primary: 0.80 0.20 85;
+        --sidebar-primary-foreground: 0 0 0;
+        --sidebar-accent: 0.12 0 0;
+        --sidebar-accent-foreground: 0.98 0.02 85;
+        --sidebar-border: 0.80 0.20 85 / 20%;
+        --sidebar-ring: 0.80 0.20 85;
+        
+        --neon-golden: 0.80 0.20 85;
+        --neon-green: 0.60 0.28 145;
+        --dark-green: 0.40 0.22 150;
+        
+        --bright-golden: 0.88 0.24 80;
+        --bright-green: 0.68 0.30 140;
+        --deep-golden: 0.70 0.18 90;
+    }
+
+    .dark {
+        --background: 0 0 0;
+        --foreground: 0.98 0.02 85;
+        --card: 0.08 0 0;
+        --card-foreground: 0.98 0.02 85;
+        --popover: 0.10 0 0;
+        --popover-foreground: 0.98 0.02 85;
+        --primary: 0.80 0.20 85;
+        --primary-foreground: 0 0 0;
+        --secondary: 0.12 0 0;
+        --secondary-foreground: 0.98 0.02 85;
+        --muted: 0.18 0 0;
+        --muted-foreground: 0.65 0.05 85;
+        --accent: 0.80 0.20 85;
+        --accent-foreground: 0 0 0;
+        --destructive: 0.55 0.30 15;
+        --destructive-foreground: 0.98 0 0;
+        --border: 0.80 0.20 85 / 20%;
+        --input: 0.80 0.20 85 / 15%;
+        --ring: 0.80 0.20 85;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', sans-serif;
+        background: #000000;
+    }
+    
+    .font-orbitron {
+        font-family: 'Orbitron', sans-serif;
+    }
+}
+
+@layer utilities {
+    .text-neon-golden {
+        color: oklch(var(--neon-golden));
+    }
+    
+    .text-neon-green {
+        color: oklch(var(--neon-green));
+    }
+    
+    .text-dark-green {
+        color: oklch(var(--dark-green));
+    }
+    
+    .bg-neon-golden {
+        background-color: oklch(var(--neon-golden));
+    }
+    
+    .bg-neon-green {
+        background-color: oklch(var(--neon-green));
+    }
+    
+    .bg-dark-green {
+        background-color: oklch(var(--dark-green));
+    }
+    
+    .border-neon-golden {
+        border-color: oklch(var(--neon-golden));
+    }
+    
+    .border-neon-green {
+        border-color: oklch(var(--neon-green));
+    }
+    
+    .border-dark-green {
+        border-color: oklch(var(--dark-green));
+    }
+    
+    .from-neon-golden {
+        --tw-gradient-from: oklch(var(--neon-golden));
+    }
+    
+    .from-neon-green {
+        --tw-gradient-from: oklch(var(--neon-green));
+    }
+    
+    .to-neon-golden {
+        --tw-gradient-to: oklch(var(--neon-golden));
+    }
+    
+    .to-neon-green {
+        --tw-gradient-to: oklch(var(--neon-green));
+    }
+    
+    .via-neon-green {
+        --tw-gradient-via: oklch(var(--neon-green));
+    }
+    
+    .via-dark-green {
+        --tw-gradient-via: oklch(var(--dark-green));
+    }
+    
+    .shadow-neon-golden {
+        box-shadow: 0 0 25px oklch(var(--neon-golden) / 0.7), 0 0 50px oklch(var(--neon-golden) / 0.5);
+    }
+    
+    .shadow-neon-green {
+        box-shadow: 0 0 25px oklch(var(--neon-green) / 0.7), 0 0 50px oklch(var(--neon-green) / 0.5);
+    }
+    
+    .shadow-dark-green {
+        box-shadow: 0 0 25px oklch(var(--dark-green) / 0.7), 0 0 50px oklch(var(--dark-green) / 0.5);
+    }
+    
+    .drop-shadow-neon-golden {
+        filter: drop-shadow(0 0 12px oklch(var(--neon-golden) / 0.9));
+    }
+    
+    .drop-shadow-neon-green {
+        filter: drop-shadow(0 0 12px oklch(var(--neon-green) / 0.9));
+    }
+    
+    .drop-shadow-dark-green {
+        filter: drop-shadow(0 0 12px oklch(var(--dark-green) / 0.9));
+    }
+    
+    .animate-gradient {
+        background-size: 200% 200%;
+        animation: gradient-shift 4s ease infinite;
+    }
+    
+    @keyframes gradient-shift {
+        0%, 100% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+    
+    .holographic-overlay {
+        position: relative;
+    }
+    
+    .holographic-overlay::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            45deg,
+            transparent 30%,
+            oklch(var(--neon-golden) / 0.15) 50%,
+            transparent 70%
+        );
+        background-size: 200% 200%;
+        animation: holographic-scan 3s linear infinite;
+        pointer-events: none;
+    }
+    
+    @keyframes holographic-scan {
+        0% {
+            background-position: -200% -200%;
+        }
+        100% {
+            background-position: 200% 200%;
+        }
+    }
+    
+    .sci-fi-grid {
+        background-image: 
+            linear-gradient(oklch(var(--neon-golden) / 0.15) 1px, transparent 1px),
+            linear-gradient(90deg, oklch(var(--neon-golden) / 0.15) 1px, transparent 1px);
+        background-size: 50px 50px;
+    }
+    
+    .quantum-glow {
+        box-shadow: 
+            0 0 25px oklch(var(--bright-golden) / 0.6),
+            0 0 50px oklch(var(--bright-green) / 0.4),
+            0 0 75px oklch(var(--deep-golden) / 0.3);
+    }
+    
+    .quantum-transition {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .radiant-loader {
+        animation: radiant-pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes radiant-pulse {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.7;
+            transform: scale(1.05);
+        }
+    }
+}
