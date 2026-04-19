@@ -1,0 +1,613 @@
+type WhitepaperValidation = 
+ record {
+   id: text;
+   isPremium: bool;
+   owner: text;
+   projectName: text;
+   reportPdf: text;
+   rewrittenSections: text;
+   riskScore: nat;
+   suggestions: text;
+   whitepaperContent: text;
+ };
+type WhitepaperAdaptation = 
+ record {
+   changeType: text;
+   date: int;
+   reason: text;
+   section: text;
+ };
+type Whitepaper = 
+ record {
+   content: text;
+   id: text;
+   isPremium: bool;
+   owner: text;
+   projectName: text;
+   purpose: text;
+   roadmap: text;
+   teamDetails: text;
+   tokenSymbol: text;
+   utility: text;
+ };
+type VotingRight = 
+ record {
+   action: text;
+   quorum: nat;
+   requiredTier: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   balance: nat;
+   icpWalletAddress: text;
+   isPremium: bool;
+   isPublic: bool;
+   name: text;
+   referralCount: nat;
+   referralLink: text;
+   rewardHistory: vec text;
+ };
+type Transaction = 
+ record {
+   amount: nat;
+   from: text;
+   id: text;
+   status: text;
+   timestamp: nat;
+   to: text;
+   transactionHash: text;
+ };
+type Tokenomics = 
+ record {
+   burnPercentage: nat;
+   decimals: nat;
+   distribution: text;
+   id: text;
+   owner: text;
+   projectName: text;
+   totalSupply: nat;
+ };
+type TokenSimulation = 
+ record {
+   burnRate: float64;
+   createdAt: int;
+   id: text;
+   initialPrice: float64;
+   liquidityPercent: float64;
+   projections: vec SimulationPoint;
+   stakingRate: float64;
+   tokenName: text;
+   totalSupply: nat;
+   userId: principal;
+ };
+type TokenIdea = 
+ record {
+   bundleZip: text;
+   concept: text;
+   id: text;
+   logoSvg: text;
+   owner: text;
+   preliminaryTokenomics: text;
+   roadmapOutline: text;
+   tokenName: text;
+   whitepaperContent: text;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type SimulationPoint = 
+ record {
+   holders: nat;
+   liquidityPool: float64;
+   marketCap: float64;
+   month: nat;
+   price: float64;
+ };
+type SimulationParams = 
+ record {
+   burnRate: float64;
+   initialPrice: float64;
+   liquidityPercent: float64;
+   stakingRate: float64;
+   tokenName: text;
+   totalSupply: nat;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type SentimentFactor = 
+ record {
+   factor: text;
+   impact: text;
+   weight: nat;
+ };
+type Roadmap = 
+ record {
+   id: text;
+   milestones: text;
+   owner: text;
+   phases: vec text;
+   projectName: text;
+   timeline: text;
+ };
+type Referral = 
+ record {
+   referee: text;
+   referrer: text;
+   reward: text;
+   timestamp: nat;
+ };
+type Payment = 
+ record {
+   amount: nat;
+   id: text;
+   sender: text;
+   timestamp: nat;
+   transactionHash: text;
+   wallet1: text;
+   wallet2: text;
+ };
+type ParallelProjectParams = 
+ record {
+   concept: text;
+   mergedOutput: text;
+   selectedThread: nat;
+   threads: vec IdeaThread;
+ };
+type ParallelProject = 
+ record {
+   concept: text;
+   createdAt: int;
+   id: text;
+   mergedOutput: text;
+   selectedThread: nat;
+   threads: vec IdeaThread;
+   userId: principal;
+ };
+type NftTier = 
+ record {
+   supply: nat;
+   tier: text;
+   unlocks: text;
+   votingPower: nat;
+ };
+type NftGovernanceParams = 
+ record {
+   deploymentStatus: text;
+   milestones: vec Milestone;
+   nftTiers: vec NftTier;
+   projectName: text;
+   votingRights: vec VotingRight;
+ };
+type NftGovernance = 
+ record {
+   createdAt: int;
+   deploymentStatus: text;
+   id: text;
+   milestones: vec Milestone;
+   nftTiers: vec NftTier;
+   projectName: text;
+   userId: principal;
+   votingRights: vec VotingRight;
+ };
+type NeuralBrandParams = 
+ record {
+   brandVoice: text;
+   colorPalette: vec text;
+   evolutionStage: nat;
+   logoSvg: text;
+   sentiment: text;
+   style: text;
+   tokenName: text;
+ };
+type NeuralBrand = 
+ record {
+   brandVoice: text;
+   colorPalette: vec text;
+   createdAt: int;
+   evolutionStage: nat;
+   id: text;
+   logoSvg: text;
+   sentiment: text;
+   style: text;
+   tokenName: text;
+   userId: principal;
+ };
+type Milestone = 
+ record {
+   completionCriteria: text;
+   description: text;
+   id: text;
+   nftReward: text;
+   title: text;
+ };
+type MemeCoin = 
+ record {
+   id: text;
+   logoSvg: text;
+   owner: text;
+   style: text;
+   suggestedName: text;
+   theme: text;
+ };
+type LaunchStage = 
+ record {
+   estimatedDays: nat;
+   stage: nat;
+   status: text;
+   tasks: vec text;
+   title: text;
+ };
+type LaunchProtocolParams = 
+ record {
+   automationStatus: text;
+   estimatedLaunchDate: text;
+   marketingPlan: text;
+   stages: vec LaunchStage;
+   symbol: text;
+   tokenName: text;
+ };
+type LaunchProtocol = 
+ record {
+   automationStatus: text;
+   createdAt: int;
+   estimatedLaunchDate: text;
+   id: text;
+   marketingPlan: text;
+   stages: vec LaunchStage;
+   symbol: text;
+   tokenName: text;
+   userId: principal;
+ };
+type KnowledgeGraphParams = 
+ record {
+   competitorCount: nat;
+   edges: vec GraphEdge;
+   marketPosition: text;
+   niche: text;
+   nodes: vec GraphNode;
+   tokenName: text;
+ };
+type KnowledgeGraph = 
+ record {
+   competitorCount: nat;
+   createdAt: int;
+   edges: vec GraphEdge;
+   id: text;
+   marketPosition: text;
+   niche: text;
+   nodes: vec GraphNode;
+   tokenName: text;
+   userId: principal;
+ };
+type InvestorSentimentParams = 
+ record {
+   bearishPercent: nat;
+   bullishPercent: nat;
+   keyFactors: vec SentimentFactor;
+   neutralPercent: nat;
+   overallScore: nat;
+   prediction: text;
+   tokenName: text;
+ };
+type InvestorSentiment = 
+ record {
+   bearishPercent: nat;
+   bullishPercent: nat;
+   createdAt: int;
+   id: text;
+   keyFactors: vec SentimentFactor;
+   neutralPercent: nat;
+   overallScore: nat;
+   prediction: text;
+   tokenName: text;
+   userId: principal;
+ };
+type IdeaThread = 
+ record {
+   differentiator: text;
+   niche: text;
+   summary: text;
+   threadId: nat;
+   tokenName: text;
+   viabilityScore: nat;
+ };
+type GraphNode = 
+ record {
+   id: text;
+   nodeLabel: text;
+   size: nat;
+   "type": text;
+ };
+type GraphEdge = 
+ record {
+   edgeLabel: text;
+   source: text;
+   target: text;
+   weight: nat;
+ };
+type DaoRole = 
+ record {
+   name: text;
+   permissions: vec text;
+   votingWeight: nat;
+ };
+type DaoArchitectureParams = 
+ record {
+   governanceModel: text;
+   projectName: text;
+   quorumThreshold: nat;
+   roles: vec DaoRole;
+   smartContractPolicies: vec text;
+   treasuryLogic: text;
+   votingMechanism: text;
+ };
+type DaoArchitecture = 
+ record {
+   createdAt: int;
+   governanceModel: text;
+   id: text;
+   projectName: text;
+   quorumThreshold: nat;
+   roles: vec DaoRole;
+   smartContractPolicies: vec text;
+   treasuryLogic: text;
+   userId: principal;
+   votingMechanism: text;
+ };
+type ComplianceReportParams = 
+ record {
+   amlStatus: text;
+   complianceItems: vec ComplianceItem;
+   jurisdiction: text;
+   kycStatus: text;
+   projectName: text;
+   recommendations: vec text;
+   riskScore: nat;
+ };
+type ComplianceReport = 
+ record {
+   amlStatus: text;
+   complianceItems: vec ComplianceItem;
+   createdAt: int;
+   id: text;
+   jurisdiction: text;
+   kycStatus: text;
+   projectName: text;
+   recommendations: vec text;
+   riskScore: nat;
+   userId: principal;
+ };
+type ComplianceItem = 
+ record {
+   category: text;
+   description: text;
+   severity: text;
+   status: text;
+ };
+type AdaptiveWhitepaperParams = 
+ record {
+   adaptations: vec WhitepaperAdaptation;
+   content: text;
+   projectName: text;
+   regulatoryVersion: text;
+   symbol: text;
+ };
+type AdaptiveWhitepaper = 
+ record {
+   adaptations: vec WhitepaperAdaptation;
+   content: text;
+   createdAt: int;
+   id: text;
+   lastUpdated: int;
+   projectName: text;
+   regulatoryVersion: text;
+   symbol: text;
+   userId: principal;
+ };
+service : {
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createAdaptiveWhitepaper: (params: AdaptiveWhitepaperParams) ->
+   (variant {
+      err: text;
+      ok: AdaptiveWhitepaper;
+    });
+  createCheckoutSession: (_items: vec ShoppingItem, _successUrl: text,
+   _cancelUrl: text) -> (text);
+  createComplianceReport: (params: ComplianceReportParams) ->
+   (variant {
+      err: text;
+      ok: ComplianceReport;
+    });
+  createDaoArchitecture: (params: DaoArchitectureParams) ->
+   (variant {
+      err: text;
+      ok: DaoArchitecture;
+    });
+  createInvestorSentiment: (params: InvestorSentimentParams) ->
+   (variant {
+      err: text;
+      ok: InvestorSentiment;
+    });
+  createKnowledgeGraph: (params: KnowledgeGraphParams) ->
+   (variant {
+      err: text;
+      ok: KnowledgeGraph;
+    });
+  createLaunchProtocol: (params: LaunchProtocolParams) ->
+   (variant {
+      err: text;
+      ok: LaunchProtocol;
+    });
+  createMemeCoin: (theme: text, style: text, suggestedName: text, logoSvg:
+   text) -> (text);
+  createNeuralBrand: (params: NeuralBrandParams) ->
+   (variant {
+      err: text;
+      ok: NeuralBrand;
+    });
+  createNftGovernance: (params: NftGovernanceParams) ->
+   (variant {
+      err: text;
+      ok: NftGovernance;
+    });
+  createParallelProject: (params: ParallelProjectParams) ->
+   (variant {
+      err: text;
+      ok: ParallelProject;
+    });
+  createRoadmap: (projectName: text, phases: vec text, timeline: text,
+   milestones: text) -> (text);
+  createTokenIdea: (concept: text, tokenName: text, logoSvg: text,
+   preliminaryTokenomics: text, roadmapOutline: text, whitepaperContent:
+   text, bundleZip: text) -> (text);
+  createTokenSimulation: (params: SimulationParams) ->
+   (variant {
+      err: text;
+      ok: TokenSimulation;
+    });
+  createTokenomics: (projectName: text, totalSupply: nat, decimals: nat,
+   burnPercentage: nat, distribution: text) -> (text);
+  createWhitepaper: (projectName: text, tokenSymbol: text, purpose: text,
+   utility: text, roadmap: text, teamDetails: text, content: text, isPremium:
+   bool) -> (text);
+  createWhitepaperValidation: (projectName: text, whitepaperContent: 
+   text, riskScore: nat, suggestions: text, rewrittenSections: text,
+   reportPdf: text, isPremium: bool) -> (text);
+  deleteAdaptiveWhitepaper: (id: text) -> (variant {
+                                             err: text;
+                                             ok;
+                                           });
+  deleteComplianceReport: (id: text) -> (variant {
+                                           err: text;
+                                           ok;
+                                         });
+  deleteDaoArchitecture: (id: text) -> (variant {
+                                          err: text;
+                                          ok;
+                                        });
+  deleteInvestorSentiment: (id: text) -> (variant {
+                                            err: text;
+                                            ok;
+                                          });
+  deleteKnowledgeGraph: (id: text) -> (variant {
+                                         err: text;
+                                         ok;
+                                       });
+  deleteLaunchProtocol: (id: text) -> (variant {
+                                         err: text;
+                                         ok;
+                                       });
+  deleteMemeCoin: (id: text) -> ();
+  deleteNeuralBrand: (id: text) -> (variant {
+                                      err: text;
+                                      ok;
+                                    });
+  deleteNftGovernance: (id: text) -> (variant {
+                                        err: text;
+                                        ok;
+                                      });
+  deleteParallelProject: (id: text) -> (variant {
+                                          err: text;
+                                          ok;
+                                        });
+  deleteRoadmap: (id: text) -> ();
+  deleteTokenIdea: (id: text) -> ();
+  deleteTokenSimulation: (id: text) -> (variant {
+                                          err: text;
+                                          ok;
+                                        });
+  deleteTokenomics: (id: text) -> ();
+  deleteWhitepaper: (id: text) -> ();
+  deleteWhitepaperValidation: (id: text) -> ();
+  getAdaptiveWhitepaper: (id: text) -> (opt AdaptiveWhitepaper) query;
+  getAdminDashboard: () ->
+   (record {
+      totalPayments: nat;
+      totalProjects: nat;
+      totalReferrals: nat;
+    }) query;
+  getAllAdaptiveWhitepapers: () -> (vec AdaptiveWhitepaper) query;
+  getAllComplianceReports: () -> (vec ComplianceReport) query;
+  getAllDaoArchitectures: () -> (vec DaoArchitecture) query;
+  getAllInvestorSentiments: () -> (vec InvestorSentiment) query;
+  getAllKnowledgeGraphs: () -> (vec KnowledgeGraph) query;
+  getAllLaunchProtocols: () -> (vec LaunchProtocol) query;
+  getAllMemeCoins: () -> (vec MemeCoin) query;
+  getAllNeuralBrands: () -> (vec NeuralBrand) query;
+  getAllNftGovernances: () -> (vec NftGovernance) query;
+  getAllParallelProjects: () -> (vec ParallelProject) query;
+  getAllRoadmaps: () -> (vec Roadmap) query;
+  getAllTokenIdeas: () -> (vec TokenIdea) query;
+  getAllTokenSimulations: () -> (vec TokenSimulation) query;
+  getAllTokenomics: () -> (vec Tokenomics) query;
+  getAllWhitepaperValidations: () -> (vec WhitepaperValidation) query;
+  getAllWhitepapers: () -> (vec Whitepaper) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getComplianceReport: (id: text) -> (opt ComplianceReport) query;
+  getDaoArchitecture: (id: text) -> (opt DaoArchitecture) query;
+  getInvestorSentiment: (id: text) -> (opt InvestorSentiment) query;
+  getKnowledgeGraph: (id: text) -> (opt KnowledgeGraph) query;
+  getLaunchProtocol: (id: text) -> (opt LaunchProtocol) query;
+  getMemeCoin: (id: text) -> (opt MemeCoin) query;
+  getNeuralBrand: (id: text) -> (opt NeuralBrand) query;
+  getNftGovernance: (id: text) -> (opt NftGovernance) query;
+  getOfficialDepositAddresses: () ->
+   (record {
+      wallet1: text;
+      wallet2: text;
+    }) query;
+  getOfficialReferralLink: () -> (text) query;
+  getParallelProject: (id: text) -> (opt ParallelProject) query;
+  getPayments: () -> (vec Payment) query;
+  getProjectCounter: () -> (nat) query;
+  getReferrals: () -> (vec Referral) query;
+  getReferrerInfo: (username: text) ->
+   (opt record {
+          name: text;
+          referralLink: text;
+        }) query;
+  getRoadmap: (id: text) -> (opt Roadmap) query;
+  getStripeSessionStatus: (_sessionId: text) -> (StripeSessionStatus);
+  getTokenIdea: (id: text) -> (opt TokenIdea) query;
+  getTokenSimulation: (id: text) -> (opt TokenSimulation) query;
+  getTokenomics: (id: text) -> (opt Tokenomics) query;
+  getTransactionHistory: (accountIdentifier: text) -> (vec Transaction) query;
+  getTransactions: () -> (vec Transaction) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  getWhitepaper: (id: text) -> (opt Whitepaper) query;
+  getWhitepaperValidation: (id: text) -> (opt WhitepaperValidation) query;
+  initializeAccessControl: () -> ();
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  recordPayment: (amount: nat, transactionHash: text) -> ();
+  recordReferral: (referrerPrincipal: text, reward: text) -> ();
+  recordTransaction: (from: text, to: text, amount: nat, status: text,
+   transactionHash: text) -> ();
+  resetGuestRateLimits: () -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  withdrawIcp: (toAccountIdentifier: text, amount: nat) -> (text);
+}

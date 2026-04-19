@@ -1,0 +1,578 @@
+// Version: 3.0.0
+type AdaptiveWhitepaper__413631394 =
+  {
+    adaptations : [WhitepaperAdaptation__357742907];
+    content : Text;
+    createdAt : Int;
+    id : Text;
+    lastUpdated : Int;
+    projectName : Text;
+    regulatoryVersion : Text;
+    symbol : Text;
+    userId : Principal
+  };
+type ComplianceItem__12982685 =
+  {category : Text; description : Text; severity : Text; status : Text};
+type ComplianceReport__226274850 =
+  {
+    amlStatus : Text;
+    complianceItems : [ComplianceItem__12982685];
+    createdAt : Int;
+    id : Text;
+    jurisdiction : Text;
+    kycStatus : Text;
+    projectName : Text;
+    recommendations : [Text];
+    riskScore : Nat;
+    userId : Principal
+  };
+type DaoArchitecture__950062266 =
+  {
+    createdAt : Int;
+    governanceModel : Text;
+    id : Text;
+    projectName : Text;
+    quorumThreshold : Nat;
+    roles : [DaoRole__311073985];
+    smartContractPolicies : [Text];
+    treasuryLogic : Text;
+    userId : Principal;
+    votingMechanism : Text
+  };
+type DaoRole__311073985 =
+  {name : Text; permissions : [Text]; votingWeight : Nat};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type GraphEdge__1030347009 =
+  {edgeLabel : Text; source : Text; target : Text; weight : Nat};
+type GraphNode__928077449 =
+  {id : Text; nodeLabel : Text; size : Nat; type_ : Text};
+type IdeaThread__429999474 =
+  {
+    differentiator : Text;
+    niche : Text;
+    summary : Text;
+    threadId : Nat;
+    tokenName : Text;
+    viabilityScore : Nat
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InvestorSentiment__273275199 =
+  {
+    bearishPercent : Nat;
+    bullishPercent : Nat;
+    createdAt : Int;
+    id : Text;
+    keyFactors : [SentimentFactor__945203320];
+    neutralPercent : Nat;
+    overallScore : Nat;
+    prediction : Text;
+    tokenName : Text;
+    userId : Principal
+  };
+type KnowledgeGraph__1053632841 =
+  {
+    competitorCount : Nat;
+    createdAt : Int;
+    edges : [GraphEdge__1030347009];
+    id : Text;
+    marketPosition : Text;
+    niche : Text;
+    nodes : [GraphNode__928077449];
+    tokenName : Text;
+    userId : Principal
+  };
+type LaunchProtocol__1027510949 =
+  {
+    automationStatus : Text;
+    createdAt : Int;
+    estimatedLaunchDate : Text;
+    id : Text;
+    marketingPlan : Text;
+    stages : [LaunchStage__950146958];
+    symbol : Text;
+    tokenName : Text;
+    userId : Principal
+  };
+type LaunchStage__950146958 =
+  {
+    estimatedDays : Nat;
+    stage : Nat;
+    status : Text;
+    tasks : [Text];
+    title : Text
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__334413012<K, V> = {root : Tree__4145630<K, V>; size : Nat};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MemeCoin__15066538 =
+  {
+    id : Text;
+    logoSvg : Text;
+    owner : Text;
+    style : Text;
+    suggestedName : Text;
+    theme : Text
+  };
+type MemeCoin__775391668 =
+  {
+    id : Text;
+    logoSvg : Text;
+    owner : Text;
+    style : Text;
+    suggestedName : Text;
+    theme : Text
+  };
+type Milestone__760888916 =
+  {
+    completionCriteria : Text;
+    description : Text;
+    id : Text;
+    nftReward : Text;
+    title : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NeuralBrand__594689722 =
+  {
+    brandVoice : Text;
+    colorPalette : [Text];
+    createdAt : Int;
+    evolutionStage : Nat;
+    id : Text;
+    logoSvg : Text;
+    sentiment : Text;
+    style : Text;
+    tokenName : Text;
+    userId : Principal
+  };
+type NftGovernance__510288768 =
+  {
+    createdAt : Int;
+    deploymentStatus : Text;
+    id : Text;
+    milestones : [Milestone__760888916];
+    nftTiers : [NftTier__319950637];
+    projectName : Text;
+    userId : Principal;
+    votingRights : [VotingRight__136570573]
+  };
+type NftTier__319950637 =
+  {supply : Nat; tier : Text; unlocks : Text; votingPower : Nat};
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldAccessControlState__633397628 =
+  {
+    var adminAssigned : Bool;
+    var userRoles : Map__334413012<Principal, UserRole__403611420>
+  };
+type ParallelProject__46631103 =
+  {
+    concept : Text;
+    createdAt : Int;
+    id : Text;
+    mergedOutput : Text;
+    selectedThread : Nat;
+    threads : [IdeaThread__429999474];
+    userId : Principal
+  };
+type Payment__1045723520 =
+  {
+    amount : Nat;
+    id : Text;
+    sender : Text;
+    timestamp : Nat;
+    transactionHash : Text;
+    wallet1 : Text;
+    wallet2 : Text
+  };
+type Payment__159206904 =
+  {
+    amount : Nat;
+    id : Text;
+    sender : Text;
+    timestamp : Nat;
+    transactionHash : Text;
+    wallet1 : Text;
+    wallet2 : Text
+  };
+type Referral__159659315 =
+  {referee : Text; referrer : Text; reward : Text; timestamp : Nat};
+type Referral__346591054 =
+  {referee : Text; referrer : Text; reward : Text; timestamp : Nat};
+type Roadmap__344524601 =
+  {
+    id : Text;
+    milestones : Text;
+    owner : Text;
+    phases : [Text];
+    projectName : Text;
+    timeline : Text
+  };
+type Roadmap__636659448 =
+  {
+    id : Text;
+    milestones : Text;
+    owner : Text;
+    phases : [Text];
+    projectName : Text;
+    timeline : Text
+  };
+type SentimentFactor__945203320 =
+  {factor : Text; impact : Text; weight : Nat};
+type SimulationPoint__112027949 =
+  {
+    holders : Nat;
+    liquidityPool : Float;
+    marketCap : Float;
+    month : Nat;
+    price : Float
+  };
+type StripeConfiguration__499622509 =
+  {allowedCountries : [Text]; secretKey : Text};
+type StripeConfiguration__762725343 =
+  {allowedCountries : [Text]; secretKey : Text};
+type TokenIdea__420810804 =
+  {
+    bundleZip : Text;
+    concept : Text;
+    id : Text;
+    logoSvg : Text;
+    owner : Text;
+    preliminaryTokenomics : Text;
+    roadmapOutline : Text;
+    tokenName : Text;
+    whitepaperContent : Text
+  };
+type TokenIdea__733590073 =
+  {
+    bundleZip : Text;
+    concept : Text;
+    id : Text;
+    logoSvg : Text;
+    owner : Text;
+    preliminaryTokenomics : Text;
+    roadmapOutline : Text;
+    tokenName : Text;
+    whitepaperContent : Text
+  };
+type TokenSimulation__477842007 =
+  {
+    burnRate : Float;
+    createdAt : Int;
+    id : Text;
+    initialPrice : Float;
+    liquidityPercent : Float;
+    projections : [SimulationPoint__112027949];
+    stakingRate : Float;
+    tokenName : Text;
+    totalSupply : Nat;
+    userId : Principal
+  };
+type Tokenomics__421726484 =
+  {
+    burnPercentage : Nat;
+    decimals : Nat;
+    distribution : Text;
+    id : Text;
+    owner : Text;
+    projectName : Text;
+    totalSupply : Nat
+  };
+type Tokenomics__980127915 =
+  {
+    burnPercentage : Nat;
+    decimals : Nat;
+    distribution : Text;
+    id : Text;
+    owner : Text;
+    projectName : Text;
+    totalSupply : Nat
+  };
+type Transaction__381777412 =
+  {
+    amount : Nat;
+    from : Text;
+    id : Text;
+    status : Text;
+    timestamp : Nat;
+    to : Text;
+    transactionHash : Text
+  };
+type Transaction__865268250 =
+  {
+    amount : Nat;
+    from : Text;
+    id : Text;
+    status : Text;
+    timestamp : Nat;
+    to : Text;
+    transactionHash : Text
+  };
+type Tree__4145630<K, V> =
+  {
+    #black : (Tree__4145630<K, V>, K, V, Tree__4145630<K, V>);
+    #leaf;
+    #red : (Tree__4145630<K, V>, K, V, Tree__4145630<K, V>)
+  };
+type UserProfile__315128327 =
+  {
+    balance : Nat;
+    icpWalletAddress : Text;
+    isPremium : Bool;
+    isPublic : Bool;
+    name : Text;
+    referralCount : Nat;
+    referralLink : Text;
+    rewardHistory : [Text]
+  };
+type UserProfile__491224006 =
+  {
+    balance : Nat;
+    icpWalletAddress : Text;
+    isPremium : Bool;
+    isPublic : Bool;
+    name : Text;
+    referralCount : Nat;
+    referralLink : Text;
+    rewardHistory : [Text]
+  };
+type UserRole__403611420 = {#admin; #guest; #user};
+type UserRole__599675725 = {#admin; #guest; #user};
+type VotingRight__136570573 =
+  {action : Text; quorum : Nat; requiredTier : Text};
+type WhitepaperAdaptation__357742907 =
+  {changeType : Text; date : Int; reason : Text; section : Text};
+type WhitepaperValidation__394399559 =
+  {
+    id : Text;
+    isPremium : Bool;
+    owner : Text;
+    projectName : Text;
+    reportPdf : Text;
+    rewrittenSections : Text;
+    riskScore : Nat;
+    suggestions : Text;
+    whitepaperContent : Text
+  };
+type WhitepaperValidation__46327720 =
+  {
+    id : Text;
+    isPremium : Bool;
+    owner : Text;
+    projectName : Text;
+    reportPdf : Text;
+    rewrittenSections : Text;
+    riskScore : Nat;
+    suggestions : Text;
+    whitepaperContent : Text
+  };
+type Whitepaper__102193122 =
+  {
+    content : Text;
+    id : Text;
+    isPremium : Bool;
+    owner : Text;
+    projectName : Text;
+    purpose : Text;
+    roadmap : Text;
+    teamDetails : Text;
+    tokenSymbol : Text;
+    utility : Text
+  };
+type Whitepaper__766135327 =
+  {
+    content : Text;
+    id : Text;
+    isPremium : Bool;
+    owner : Text;
+    projectName : Text;
+    purpose : Text;
+    roadmap : Text;
+    teamDetails : Text;
+    tokenSymbol : Text;
+    utility : Text
+  };
+actor ({
+  in MAX_GUEST_CREATIONS : Nat;
+  in accessControlState : OldAccessControlState__633397628;
+  stable var adaptiveWhitepapers :
+    {
+      var root : Node__46230540<Text, AdaptiveWhitepaper__413631394>;
+      var size : Nat__490723111
+    };
+  stable var complianceReports :
+    {
+      var root : Node__46230540<Text, ComplianceReport__226274850>;
+      var size : Nat__490723111
+    };
+  stable var daoArchitectures :
+    {
+      var root : Node__46230540<Text, DaoArchitecture__950062266>;
+      var size : Nat__490723111
+    };
+  in var guestCreationCounts : Map__334413012<Text, Nat>;
+  stable var investorSentiments :
+    {
+      var root : Node__46230540<Text, InvestorSentiment__273275199>;
+      var size : Nat__490723111
+    };
+  stable var knowledgeGraphs :
+    {
+      var root : Node__46230540<Text, KnowledgeGraph__1053632841>;
+      var size : Nat__490723111
+    };
+  stable var launchProtocols :
+    {
+      var root : Node__46230540<Text, LaunchProtocol__1027510949>;
+      var size : Nat__490723111
+    };
+  in var memeCoins : Map__334413012<Text, MemeCoin__775391668>;
+  stable var neuralBrands :
+    {
+      var root : Node__46230540<Text, NeuralBrand__594689722>;
+      var size : Nat__490723111
+    };
+  stable var nftGovernances :
+    {
+      var root : Node__46230540<Text, NftGovernance__510288768>;
+      var size : Nat__490723111
+    };
+  stable var parallelProjects :
+    {
+      var root : Node__46230540<Text, ParallelProject__46631103>;
+      var size : Nat__490723111
+    };
+  in var payments : Map__334413012<Text, Payment__1045723520>;
+  in var projectCounter : Nat;
+  in var referrals : Map__334413012<Text, Referral__346591054>;
+  in var roadmaps : Map__334413012<Text, Roadmap__636659448>;
+  in var stripeConfiguration : ?StripeConfiguration__499622509;
+  in var tokenIdeas : Map__334413012<Text, TokenIdea__733590073>;
+  stable var tokenSimulations :
+    {
+      var root : Node__46230540<Text, TokenSimulation__477842007>;
+      var size : Nat__490723111
+    };
+  in var tokenomics : Map__334413012<Text, Tokenomics__980127915>;
+  in var transactions : Map__334413012<Text, Transaction__381777412>;
+  in var userProfiles : Map__334413012<Principal, UserProfile__315128327>;
+  in var whitepaperValidations :
+    Map__334413012<Text, WhitepaperValidation__394399559>;
+  in var whitepapers : Map__334413012<Text, Whitepaper__766135327>
+}, {
+  stable MAX_GUEST_CREATIONS : Nat;
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__599675725>
+    };
+  stable var adaptiveWhitepapers :
+    {
+      var root : Node__46230540<Text, AdaptiveWhitepaper__413631394>;
+      var size : Nat__490723111
+    };
+  stable var complianceReports :
+    {
+      var root : Node__46230540<Text, ComplianceReport__226274850>;
+      var size : Nat__490723111
+    };
+  stable var daoArchitectures :
+    {
+      var root : Node__46230540<Text, DaoArchitecture__950062266>;
+      var size : Nat__490723111
+    };
+  stable var guestCreationCounts :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111};
+  stable var investorSentiments :
+    {
+      var root : Node__46230540<Text, InvestorSentiment__273275199>;
+      var size : Nat__490723111
+    };
+  stable var knowledgeGraphs :
+    {
+      var root : Node__46230540<Text, KnowledgeGraph__1053632841>;
+      var size : Nat__490723111
+    };
+  stable var launchProtocols :
+    {
+      var root : Node__46230540<Text, LaunchProtocol__1027510949>;
+      var size : Nat__490723111
+    };
+  stable var memeCoins :
+    {
+      var root : Node__46230540<Text, MemeCoin__15066538>;
+      var size : Nat__490723111
+    };
+  stable var neuralBrands :
+    {
+      var root : Node__46230540<Text, NeuralBrand__594689722>;
+      var size : Nat__490723111
+    };
+  stable var nftGovernances :
+    {
+      var root : Node__46230540<Text, NftGovernance__510288768>;
+      var size : Nat__490723111
+    };
+  stable var parallelProjects :
+    {
+      var root : Node__46230540<Text, ParallelProject__46631103>;
+      var size : Nat__490723111
+    };
+  stable var payments :
+    {
+      var root : Node__46230540<Text, Payment__159206904>;
+      var size : Nat__490723111
+    };
+  stable var projectCounter : Nat;
+  stable var referrals :
+    {
+      var root : Node__46230540<Text, Referral__159659315>;
+      var size : Nat__490723111
+    };
+  stable var roadmaps :
+    {
+      var root : Node__46230540<Text, Roadmap__344524601>;
+      var size : Nat__490723111
+    };
+  stable var stripeConfiguration : ?StripeConfiguration__762725343;
+  stable var tokenIdeas :
+    {
+      var root : Node__46230540<Text, TokenIdea__420810804>;
+      var size : Nat__490723111
+    };
+  stable var tokenSimulations :
+    {
+      var root : Node__46230540<Text, TokenSimulation__477842007>;
+      var size : Nat__490723111
+    };
+  stable var tokenomics :
+    {
+      var root : Node__46230540<Text, Tokenomics__421726484>;
+      var size : Nat__490723111
+    };
+  stable var transactions :
+    {
+      var root : Node__46230540<Text, Transaction__865268250>;
+      var size : Nat__490723111
+    };
+  stable var userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__491224006>;
+      var size : Nat__490723111
+    };
+  stable var whitepaperValidations :
+    {
+      var root : Node__46230540<Text, WhitepaperValidation__46327720>;
+      var size : Nat__490723111
+    };
+  stable var whitepapers :
+    {
+      var root : Node__46230540<Text, Whitepaper__102193122>;
+      var size : Nat__490723111
+    }
+}) ;
